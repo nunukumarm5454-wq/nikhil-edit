@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nunukumarm5454-wq.github.io/nikhil-edit/sitemap.xml
