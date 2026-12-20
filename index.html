@@ -263,9 +263,17 @@
 
         <div id="portfolioGrid" class="grid gap-5 md:grid-cols-3"></div>
 
-        <p class="mt-6 text-center text-xs text-zinc-500">
-          Direct video links are shared on request or via <a href="https://instagram.com/nikhil_edit_com" target="_blank" rel="noopener" class="text-indigo-300 underline decoration-indigo-400/40 underline-offset-2 hover:text-indigo-200">@nikhil_edit_com</a>.
-        </p>
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <a href="https://www.instagram.com/64frame/reel/DgS33TgBARm/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl border border-indigo-400/35 bg-indigo-500/15 px-4 py-2.5 text-xs font-semibold text-indigo-200 transition hover:bg-indigo-500/25">
+            <i data-lucide="play" class="h-3.5 w-3.5"></i> Watch SaaS VSL Edit (@64frame)
+          </a>
+          <a href="https://www.instagram.com/64frame/reel/Dgz4iMvqySM/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl border border-cyan-400/35 bg-cyan-500/15 px-4 py-2.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25">
+            <i data-lucide="volume-2" class="h-3.5 w-3.5"></i> Watch UI SFX Reel (@64frame)
+          </a>
+          <a href="https://instagram.com/nikhil_edit_com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-xs font-semibold text-zinc-300 transition hover:bg-white/10">
+            <i data-lucide="instagram" class="h-3.5 w-3.5"></i> @nikhil_edit_com
+          </a>
+        </div>
       </div>
     </section>
 
@@ -598,6 +606,8 @@
         desc: 'Tight cuts from unscripted raw footage with pauses/breaths removed, 1–2 word dynamic captions, glowing emphasis text, and beat-matched SFX.',
         specs: ['9:16 Safe-Zone', '30s / 60s / 120s', 'Premiere Pro + AE'],
         img: 'assets/reels-showcase.webp',
+        reelUrl: 'https://www.instagram.com/64frame/reel/Dgz4iMvqySM/',
+        reelLabel: 'Watch UI SFX Reel',
         serviceKey: 'reels',
         defaultLength: '60s',
         defaultStyle: 'Clean Cuts & Dynamic Captions'
@@ -610,6 +620,8 @@
         desc: 'Sleek glassmorphic software interface walkthrough built in After Effects with 3D camera moves, kinetic typography, and crisp UI motion cues.',
         specs: ['After Effects', 'Kinetic Type', 'UI Motion Graphics'],
         img: 'assets/saas-motion.webp',
+        reelUrl: 'https://www.instagram.com/64frame/reel/DgS33TgBARm/',
+        reelLabel: 'Watch SaaS VSL Reel',
         serviceKey: 'saas',
         defaultLength: '60s',
         defaultStyle: 'Full SaaS UI / After Effects'
@@ -622,6 +634,8 @@
         desc: 'Paced storytelling for YouTube videos, breakdowns, and gameplay highlights with clean audio ducking, motion callouts, and sharp transitions.',
         specs: ['1080p / 4K', 'Audio Polish', 'Music Ducking'],
         img: 'assets/hero-longform.webp',
+        reelUrl: 'https://instagram.com/nikhil_edit_com',
+        reelLabel: 'View on IG',
         serviceKey: 'longform',
         defaultLength: '8-15 min',
         defaultStyle: 'Heavy Transitions, SFX & Motion'
@@ -727,6 +741,9 @@
       document.getElementById('modalDesc').textContent = item.desc;
       document.getElementById('modalSpecs').innerHTML = item.specs
         .map(s => `<span class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-zinc-300">${s}</span>`).join('');
+      const modalInsta = document.getElementById('modalInstaLink');
+      modalInsta.href = item.reelUrl || CONTACT.instagramUrl;
+      modalInsta.textContent = item.reelLabel || 'View on IG';
       const modal = document.getElementById('projectModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
